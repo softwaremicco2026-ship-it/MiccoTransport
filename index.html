@@ -98,7 +98,7 @@
 (() => {
   // Add your Supabase Project URL and anon/public key here. Never put a service_role key in this file.
   const SUPABASE_URL = "https://eopdtfldpmatpxnrcyis.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_KVnQi3rxwmytZWlZ2LxqQg_5bdmDc8";
+  const SUPABASE_ANON_KEY = "sb_publishable_FvraYwitKJmQT2WDU4AFLQ_kUKZsQDL";
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
   const $ = id => document.getElementById(id);
   $("year").textContent = new Date().getFullYear();
@@ -130,14 +130,7 @@
       business_name:$("businessName").value.trim(), slug, business_type:$("businessType").value,
       contact_name:$("contactName").value.trim(), phone:$("phone").value.trim(), town:$("town").value.trim()
     };
-    const {data,error}=await supabase.auth.signUp({
-      email,
-      password:$("password").value,
-      options:{
-        data:metadata,
-        emailRedirectTo:"https://superb-monstera-51f4b3.netlify.app"
-      }
-    });
+    const {data,error}=await supabase.auth.signUp({email,password:$("password").value,options:{data:metadata,emailRedirectTo:"https://superb-monstera-51f4b3.netlify.app"}});
     button.disabled=false;button.textContent="Submit registration";
     if(error){message("registerMessage",error.message,"error");return;}
     if(data.session){message("registerMessage","Registration received. Your account is pending administrator approval. You can sign in to check its status.","success");$("registerForm").reset();$("slug").dataset.edited="";return;}
